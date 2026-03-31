@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Orion Dynamics</div>
+            <ul class="nav-links">
+                <li><a href="#hero">inicio</a></li>
+                <li><a href="#Aviones">Aviones Militares</a></li>
+                <li><a href="#Comerciales">Aviones Comerciales</a></li>
+                <li><a href="#contacto">contacto</a></li>
+                <li><a href="carrito.html">🛒 <span id="contador-carrito">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Orion Dynamics</h1>
+            <p>Nacidos para volar más alto</p>
+            <a href="#Aviones" class="cta-button">Ver Aviones</a>
+        </section>
+
+        <section id="Aviones">
+            <h2>Aviones Militares</h2>
+            <div class="Aviones-grid">
+                <div class="Aviones-card">
+                    <img src="img/FA_S_01_ZW.jpeg" alt="FA/S-01/ZW">
+                    <h3>Crimson Claw</h3>
+                    <p class="precio">60.500.000</p>
+                    <p class="descripcion">Caza avanzado de superioridad aérea con capacidad stealth, ataque y operación espacial. Equipado con sistema Rend para máxima potencia de fuego y fuselaje reforzado WASP para resistencia extrema.</p>
+                    <a href="FA_S_01_ZW.html" class="cta-button">Ver detalles</a>
+                </div>
+                <div class="Aviones-card">
+                    <img src="img/BA_SH_01_GF.png" alt="BA/SH-01/GF">
+                    <h3>Dark Mirage</h3>
+                    <p class="precio">85.000.000</p>
+                    <p class="descripcion">El BA/S-09A es un bombardero de ataque avanzado diseñado para misiones de alta precisión en entornos hostiles. Equipado con sistemas Guardian y Fog, combina defensa superior y capacidad stealth, permitiéndole penetrar zonas protegidas sin ser detectado.</p>
+                    <a href="BA_SH_01_GF.html" class="cta-button">Ver detalles</a>
+                </div>
+                <div class="Aviones-card">
+                    <img src="img/F22.jpg" alt="FA/S-01/ZW">
+                    <h3>F22</h3>
+                    <p class="precio">20.500.000</p>
+                    <p class="descripcion"></p>
+                    <a href="f22.html" class="cta-button">Ver detalles</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="Comerciales">
+            <h2>Aviones Comerciales</h2>
+            <div class="Aviones-grid">
+                <div class="Aviones-card">
+                    <img src="img/SKYRUNE122.jpg" alt="SKYRUNE122">
+                    <h3>SKYRUNE122</h3>
+                    <p class="precio">37.000.000</p>
+                    <p class="descripcion">Avión comercial de nueva generación que combina lo mejor de los diseños clásicos con tecnología moderna, ofreciendo eficiencia, fiabilidad y bajo coste operativo.</p>
+                    <a href="SKYRUNE122.html" class="cta-button">Ver detalles</a>
+                </div>
+
+                <div class="Aviones-card">
+                    <img src="img/SKYRUNE488.jpg" alt="SKYRUNE488">
+                    <h3>SKYRUNE488</h3>
+                    <p class="precio">117.000.000</p>
+                    <p class="descripcion">Avión de gran capacidad inspirado en los mejores diseños de largo alcance, optimizado principalmente para transporte de carga, con opción de configuración para pasajeros.</p>
+                    <a href="SKYRUNE488.html" class="cta-button">Ver detalles</a>
+                </div>
+            </div>
+        </section> 
+
+        <section id="contacto">
+            <h2>contacto</h2>
+            <form>
+                <input type="text"placeholder="Nombre" required>
+                <input type="text"placeholder="Email" required>
+                <textarea placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Orion Dynamics. Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const contador = document.getElementById("contador-carrito");
+if (contador) {
+    contador.textContent = carrito.length;
+}
+</script>
+
+</body>
+</html>

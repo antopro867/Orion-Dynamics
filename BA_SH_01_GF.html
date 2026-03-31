@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mirage - Orion Dynamics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Orion Dynamics</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#Aviones">Aviones</a></li>
+            <li><a href="carrito.html">🛒 <span id="contador-carrito">0</span></a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="detalle-avion">
+
+    <section class="avion-detalle">
+
+        <div class="galeria">
+            <img src="img/BA_SH_01_GF.png" alt="Dark Mirage">
+            <img src="img/Dark mirage 1.png" alt="Dark Mirage">
+            <img src="img/Dark mirage 2.png" alt="Dark Mirage">
+        </div>
+
+        <div class="info">
+            <h1>Dark Mirage</h1>
+            <p class="tagline">Dominio total: aire, atmósfera y espacio</p>
+
+            <p class="precio">85.000.000 €</p>
+
+            <p class="descripcion">
+                El BA/SH-01/GF "Dark Mirage" es un bombardero de nueva generación diseñado para misiones de alta precisión en entornos extremos, incluyendo operaciones interespaciales. 
+                Capaz de alcanzar velocidades de hasta Mach 4, combina potencia, sigilo y resistencia estructural avanzada.
+
+                Equipado con el sistema Guardian para defensa total y el sistema Fog de ocultación, puede penetrar las zonas más protegidas sin ser detectado, operando tanto en la atmósfera como en misiones orbitales.
+            </p>
+
+            <ul class="specs">
+                <li><strong>Tipo:</strong> Bombardero stealth interespacial</li>
+                <li><strong>Velocidad máxima:</strong> Mach 4</li>
+                <li><strong>Alcance:</strong> Intercontinental / orbital</li>
+                <li><strong>Capacidad:</strong> 2 pilotos</li>
+            </ul>
+
+            <div class="sistemas">
+                <h3>Sistemas Avanzados</h3>
+
+                <p><strong>🛡️ Guardian:</strong> Sistema de defensa avanzada que incluye protección activa, contramedidas y defensa anti-misil. Diseñado para proteger la aeronave en entornos hostiles.</p>
+
+                <p><strong>🌫️ Fog:</strong> Sistema de sigilo y ocultación que reduce la detección por radar, sensores y observación visual, permitiendo operaciones encubiertas.</p>
+            </div>
+
+            <a href="#contacto" class="cta-button">Solicitar información</a>
+            <button class="cta-button" onclick="agregarAlCarrito('Dark Mirage', 85000000)">
+                añadir al carrito
+            </button>
+            <br><br>
+            <a href="index.html" class="cta-button">⬅ Volver</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; Orion Dynamics. Todos los derechos reservados</p>
+</footer>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function actualizarContador() {
+    const contador = document.getElementById("contador-carrito");
+    if (contador) {
+        contador.textContent = carrito.length;
+    }
+}
+
+function agregarAlCarrito(nombre, precio) {
+    carrito.push({ nombre, precio });
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    actualizarContador();
+
+    alert(nombre + " añadido al carrito por €" + precio.toLocaleString());
+}
+
+actualizarContador();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - Orion Dynamics</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Orion Dynamics</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="carrito-page">
+
+    <h1>🛒 Carrito de compra</h1>
+
+    <div id="carrito-container"></div>
+
+    <h2 id="total"></h2>
+
+    <button onclick="vaciarCarrito()" class="cta-button">Vaciar carrito</button>
+
+    <button onclick="mostrarFormulario()" class="cta-button">
+        Finalizar compra
+    </button>
+
+    <!-- FORMULARIO -->
+    <div id="formulario" class="formulario">
+        <h2>Datos de compra</h2>
+
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="direccion" placeholder="Dirección" required></textarea>
+
+        <button onclick="enviarPedido()" class="cta-button">
+            Confirmar compra
+        </button>
+    </div>
+
+</main>
+
+<script>
+
+// ✅ Inicializar EmailJS
+(function(){
+    emailjs.init("uzFx7oYsm_OW7V0tV");
+})();
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const container = document.getElementById("carrito-container");
+const totalElement = document.getElementById("total");
+
+function mostrarCarrito() {
+    container.innerHTML = "";
+    let total = 0;
+
+    carrito.forEach((item, index) => {
+        total += item.precio;
+
+        container.innerHTML += `
+            <div class="item-carrito">
+                <div>
+                    <strong>${item.nombre}</strong>
+                    <p>€${item.precio.toLocaleString()}</p>
+                </div>
+                <button onclick="eliminar(${index})">❌</button>
+            </div>
+        `;
+    });
+
+    totalElement.textContent = "Total: €" + total.toLocaleString();
+}
+
+function eliminar(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+function vaciarCarrito() {
+    carrito = [];
+    localStorage.removeItem("carrito");
+    mostrarCarrito();
+}
+
+function mostrarFormulario() {
+    document.getElementById("formulario").style.display = "flex";
+}
+
+function enviarPedido() {
+    const nombre = document.getElementById("nombre").value;
+    const email = document.getElementById("email").value;
+    const direccion = document.getElementById("direccion").value;
+
+    if (!nombre || !email || !direccion) {
+        alert("Por favor completa todos los campos ⚠️");
+        return;
+    }
+
+    let pedido = carrito.map(item =>
+        item.nombre + " - €" + item.precio.toLocaleString()
+    ).join("\n");
+
+    let total = carrito.reduce((sum, item) => sum + item.precio, 0);
+
+    emailjs.send("service_5bbuwrs", "template_kf1ha12", {
+        from_name: nombre,
+        from_email: email,
+        message: pedido + "\n\nDirección: " + direccion,
+        total: total.toLocaleString() // ✅ AQUÍ VA LA COMA QUE TE FALTABA
+    })
+    .then(() => {
+        alert("Pedido enviado correctamente 🚀");
+        localStorage.removeItem("carrito");
+        location.reload();
+    })
+    .catch((error) => {
+        console.error("ERROR:", error);
+        alert("Error al enviar el pedido ❌");
+    });
+}
+
+mostrarCarrito();
+
+</script>
+
+<style>
+.carrito-page {
+    padding: 2rem;
+    max-width: 800px;
+    margin: auto;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.item-carrito p {
+    margin: 0;
+    color: crimson;
+}
+
+.formulario {
+    display: none;
+    margin-top: 2rem;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.formulario input,
+.formulario textarea {
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+</style>
+
+</body>
+</html>

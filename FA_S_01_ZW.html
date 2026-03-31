@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crimson Claw - Orion Dynamics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Orion Dynamics</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#Aviones">Aviones</a></li>
+            <li><a href="carrito.html">🛒 <span id="contador-carrito">0</span></a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="detalle-avion">
+
+    <section class="avion-detalle">
+
+        <!-- GALERÍA -->
+        <div class="galeria">
+            <img src="img/crimson claw 2.png" alt="Crimson Claw">
+            <img src="img/Crimson claw 1.png" alt="Crimson Claw">
+            <img src="img/Crimson claw 3.png" alt="Crimson Claw">
+        </div>
+
+        <!-- INFO -->
+        <div class="info">
+            <h1>Crimson Claw</h1>
+            <p class="tagline">Dominio absoluto del combate aéreo</p>
+
+            <p class="precio">60.500.000 €</p>
+
+            <p class="descripcion">
+                El FA/S-01/ZW "Crimson Claw" es un caza de superioridad aérea de última generación, diseñado para dominar cualquier entorno de combate.
+                Capaz de operar en condiciones extremas y misiones interespaciales, combina velocidad, maniobrabilidad y potencia de fuego avanzada.
+
+                Equipado con tecnología stealth y sistemas de combate inteligentes, es una de las aeronaves más letales jamás desarrolladas.
+            </p>
+
+            <ul class="specs">
+                <li><strong>Tipo:</strong> Caza de superioridad aérea</li>
+                <li><strong>Velocidad máxima:</strong> Mach 4</li>
+                <li><strong>Alcance:</strong> Intercontinental / orbital</li>
+                <li><strong>Capacidad:</strong> 1 piloto</li>
+            </ul>
+
+            <!-- SISTEMAS -->
+            <div class="sistemas">
+                <h3>Sistemas Avanzados</h3>
+
+                <p><strong>🛡️ Rend:</strong> Sistema ofensivo de alta potencia que maximiza la capacidad de ataque con armamento inteligente y precisión extrema.</p>
+
+                <p><strong>⚙️ WASP:</strong> Fuselaje reforzado de última generación que mejora la resistencia estructural y permite soportar condiciones extremas de combate.</p>
+            </div>
+
+            <!-- BOTONES -->
+            <a href="#contacto" class="cta-button">Solicitar información</a>
+
+            <button class="cta-button" onclick="agregarAlCarrito('Crimson Claw', 60500000)">
+                Añadir al carrito
+            </button>
+
+            <br><br>
+
+            <a href="index.html" class="cta-button">⬅ Volver</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; Orion Dynamics. Todos los derechos reservados</p>
+</footer>
+
+<script>
+
+// carrito
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function actualizarContador() {
+    const contador = document.getElementById("contador-carrito");
+    if (contador) {
+        contador.textContent = carrito.length;
+    }
+}
+
+function agregarAlCarrito(nombre, precio) {
+    carrito.push({ nombre, precio });
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    actualizarContador();
+
+    alert(nombre + " añadido al carrito por €" + precio.toLocaleString());
+}
+
+actualizarContador();
+
+</script>
+
+</body>
+</html>
